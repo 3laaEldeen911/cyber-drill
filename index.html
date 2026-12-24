@@ -484,12 +484,13 @@ window.PROBLEMS.push(
     .map(function(x){ return x.p; });
   var M = window.METHODS || {};
   var byId = {}; P.forEach(function(p){ byId[p.id] = p; });
-  var st = load() || { order: P.map(function(p){return p.id;}), i:0, missed:{}, pass:1, marked:{}, done:false };
+  var SIG = P.map(function(p){return p.id;}).join(',');
+  var st = load() || { order: P.map(function(p){return p.id;}), i:0, missed:{}, pass:1, marked:{}, done:false, sig:SIG };
   var main = document.getElementById('main');
   var showAr = true, revealed = false, methodOpen = true;
 
-  function load(){ try{ var s = JSON.parse(localStorage.getItem('csdrill3_6')||'null'); if(s && s.order && s.order.length) return s; }catch(e){} return null; }
-  function save(){ try{ localStorage.setItem('csdrill3_6', JSON.stringify(st)); }catch(e){} }
+  function load(){ try{ var s = JSON.parse(localStorage.getItem('csdrill3_6')||'null'); if(s && s.order && s.order.length && s.sig === SIG) return s; }catch(e){} return null; }
+  function save(){ try{ st.sig = SIG; localStorage.setItem('csdrill3_6', JSON.stringify(st)); }catch(e){} }
   function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
 
   function progress(){
@@ -572,7 +573,7 @@ window.PROBLEMS.push(
       '<div class="sc">' + (missed? ('فاضل ' + missed + ' مسألة فوتتها — اضغط "اللي فوتته" تعيدهم.') : 'كل المسائل عدت عليك مرة، ومفيش حاجة فوتتها.') + '</div>' +
       '<div class="acts" style="justify-content:center"><button id="restart" class="ghost">ابدأ من الأول</button></div></section>';
     document.getElementById('restart').onclick = function(){
-      st = { order: P.map(function(p){return p.id;}), i:0, missed:{}, pass:1, marked:{}, done:false };
+      st = { order: P.map(function(p){return p.id;}), i:0, missed:{}, pass:1, marked:{}, done:false, sig:SIG };
       revealed = false; save(); render();
     };
     document.getElementById('fmiss').textContent = 'اللي فوتته: ' + missed;
