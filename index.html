@@ -85,6 +85,7 @@ footer{max-width:760px;margin:0 auto;padding:0 12px 26px;font-size:11.5px;color:
   <div style="margin-top:4px">المسائل والرموز زي ما هي في الشيت · الشرح بالمصري</div>
 </footer>
 <script>
+/* data.js */
 /* content bank — built in batches */
 window.METHODS = {
   hill: {
@@ -202,11 +203,64 @@ window.PROBLEMS = [
   }
 ];
 
+/* probs_hill.js */
+window.PROBLEMS.push(
+  {
+    id: 'h2', type: 'hill', tag: 'Section 3 · Hill Cipher', level: 'متوسطة',
+    stem: '<p><b>Encrypt the plain text using the Hill cipher.</b></p>' +
+          '<div class="given">Plain text: Hi my friend\nKey: [15 15 ; 20 25]</div>' +
+          '<p>هات الـ cipher text (C = K P mod 26).</p>',
+    steps: [
+      { lab: 'Step 1 — Check the key', val: 'det K = 15·25 − 15·20 = 375 − 300 = 75\n75 mod 26 = 23    gcd(23, 26) = 1 → key is valid',
+        ar: 'بنشيل الـ 26 من الـ 75 الأول (75 − 52 = 23) قبل ما نطبق الـ gcd. المفتاح صالح.' },
+      { lab: 'Step 2 — Letters → numbers', val: 'h  i  m  y  f  r  i  e  n  d\n7  8  12 24 5  17 8  4  13 3',
+        ar: 'شيلنا المسافات، 10 حروف = 5 أزواج بالظبط، مفيش filler هنا.' },
+      { lab: 'Step 3 — Pairs as columns', val: '(h,i) = [7 ; 8]   (m,y) = [12 ; 24]   (f,r) = [5 ; 17]   (i,e) = [8 ; 4]   (n,d) = [13 ; 3]',
+        ar: 'كل زوج عمود: الحرف الأول فوق والتاني تحت.' },
+      { lab: 'Step 4 — K × P, pairs 1 and 2 (hi, my)', val: '[15 15 ; 20 25] × [7 12 ; 8 24]\n= [225 540 ; 340 840]\nmod 26 → [17 20 ; 2 8] → rc , ui',
+        ar: '225 − 208 = 17 (r)، 540 − 520 = 20 (u)، 340 − 338 = 2 (c)، 840 − 832 = 8 (i).' },
+      { lab: 'Step 5 — K × P, pairs 3 and 4 (fr, ie)', val: '[15 15 ; 20 25] × [5 8 ; 17 4]\n= [330 180 ; 525 260]\nmod 26 → [18 24 ; 5 0] → sf , ya',
+        ar: '330 − 312 = 18 (s)، 180 − 156 = 24 (y)، 525 − 520 = 5 (f)، 260 − 260 = 0 (a).' },
+      { lab: 'Step 6 — K × P, pair 5 (nd)', val: '[15 15 ; 20 25] × [13 ; 3] = [240 ; 335]\nmod 26 → [6 ; 23] → g , x',
+        ar: '240 − 234 = 6 (g)، 335 − 312 = 23 (x).' },
+      { lab: 'Step 7 — Read the result column by column', val: 'rc  ui  sf  ya  gx\n→ rcuisfyagx',
+        ar: 'كل عمود طلع حرفين: الأول من الصف الأول والتاني من الصف التاني، والترتيب زي ترتيب الأزواج.' }
+    ],
+    final: 'rcuisfyagx'
+  },
+  {
+    id: 'h3', type: 'hilldec', tag: 'Section 3 · Hill Cipher — decryption', level: 'متوسطة',
+    stem: '<p><b>Decrypt the cipher text using the Hill cipher.</b></p>' +
+          '<div class="given">Cipher text: fkmfio\nKey: [2 3 ; 3 6]</div>' +
+          '<p>استخدم P = K⁻¹ C mod 26. (مش موجود في الشيت كمثال محلول — دي الخطوات القياسية لفك التشفير.)</p>',
+    steps: [
+      { lab: 'Step 1 — Determinant', val: 'det K = 2·6 − 3·3 = 12 − 9 = 3',
+        ar: 'نفس أول خطوة في التشفير.' },
+      { lab: 'Step 2 — Modular inverse of the determinant', val: '3 × 9 = 27 ≡ 1 (mod 26)  →  det⁻¹ = 9',
+        ar: 'بندور على رقم لو ضربناه في 3 يطلع 1 بعد mod 26. جرب 9: 27 − 26 = 1، يبقى هو.' },
+      { lab: 'Step 3 — Inverse matrix', val: 'K⁻¹ = 9 × [6 −3 ; −3 2] mod 26\n= [54 −27 ; −27 18] mod 26\n= [2 25 ; 25 18]',
+        ar: 'بنبدل a و d، ونغيّر إشارة b و c، ونضرب الكل في det⁻¹. السالب بيبقى 26 − الرقم: −27 → 26 − 1 = 25.' },
+      { lab: 'Step 4 — Check K × K⁻¹ = I', val: '[2 3 ; 3 6] × [2 25 ; 25 18] = [79 104 ; 156 183]\nmod 26 → [1 0 ; 0 1] ✓',
+        ar: 'لو المصفوفة الناتجة مش [1 0 ; 0 1] يبقى فيه غلطة، ارجع للخطوة 3 قبل ما تكمل.' },
+      { lab: 'Step 5 — Cipher text → numbers, in pairs', val: 'f  k  m  f  i  o\n5  10 12 5  8  14\n(f,k) = [5 ; 10]   (m,f) = [12 ; 5]   (i,o) = [8 ; 14]',
+        ar: 'نفس تقسيم الأزواج بالظبط زي التشفير.' },
+      { lab: 'Step 6 — K⁻¹ × C, pair by pair', val: '(f,k): [2 25 ; 25 18] × [5 ; 10] = [260 ; 305] → mod 26 → [0 ; 19] → a , t\n(m,f): [12 ; 5] → [149 ; 390] → mod 26 → [19 ; 0] → t , a\n(i,o): [8 ; 14] → [366 ; 452] → mod 26 → [2 ; 10] → c , k',
+        ar: '260 − 260 = 0 (a)، 305 − 286 = 19 (t)، 149 − 130 = 19 (t)، 390 − 390 = 0 (a)، 366 − 364 = 2 (c)، 452 − 442 = 10 (k).' },
+      { lab: 'Step 7 — Read the plain text', val: 'at ta ck', ar: 'الزوجين طلعوا كلمة مفهومة، ده التأكيد الأخير إن الشغل صح.' }
+    ],
+    final: 'attack'
+  }
+);
+
 </script>
 <script>
 /* engine: one problem at a time, reveal after attempt, mark got/missed, second pass on missed */
 (function(){
-  var P = window.PROBLEMS || [], M = window.METHODS || {};
+  var SEQ = { otp:1, hill:2, modes:3, geo:4, hilldec:5, perm:6 };
+  var P = (window.PROBLEMS || []).map(function(p,i){ return {p:p,i:i}; })
+    .sort(function(a,b){ var sa = SEQ[a.p.type]||9, sb = SEQ[b.p.type]||9; return sa!==sb ? sa-sb : a.i-b.i; })
+    .map(function(x){ return x.p; });
+  var M = window.METHODS || {};
   var byId = {}; P.forEach(function(p){ byId[p.id] = p; });
   var st = load() || { order: P.map(function(p){return p.id;}), i:0, missed:{}, pass:1, marked:{}, done:false };
   var main = document.getElementById('main');
