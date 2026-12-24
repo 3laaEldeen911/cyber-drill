@@ -322,6 +322,158 @@ window.PROBLEMS.push(
   }
 );
 
+/* probs_modes.js */
+window.PROBLEMS.push(
+  {
+    id: 'm2', type: 'modes', tag: 'Section 6 · CBC', level: 'سهلة',
+    stem: '<p><b>CBC — encrypt two 4-bit blocks.</b></p>' +
+          '<div class="given">P₁ = 0110    P₂ = 1011\nK = 1100    IV = C₀ = 0101\nEₖ(X) = X XOR K\nCᵢ = Eₖ(Pᵢ XOR Cᵢ₋₁)</div>' +
+          '<p>هات الـ cipher text النهائي.</p>',
+    steps: [
+      { lab: 'Step 1 — Block 1: XOR with the IV', val: 'P₁ XOR C₀ = 0110 XOR 0101 = 0011',
+        ar: 'أول بلوك بس هو اللي بياخد الـ IV.' },
+      { lab: 'Step 2 — Block 1: encrypt', val: 'Eₖ(0011) = 0011 XOR 1100 = 1111 → C₁ = 1111' },
+      { lab: 'Step 3 — Block 2: XOR with C₁', val: 'P₂ XOR C₁ = 1011 XOR 1111 = 0100',
+        ar: 'بنستخدم C₁ اللي طلع، مش P₁ ولا الـ IV.' },
+      { lab: 'Step 4 — Block 2: encrypt', val: 'Eₖ(0100) = 0100 XOR 1100 = 1000 → C₂ = 1000' },
+      { lab: 'Step 5 — Final', val: 'C₁ || C₂', ar: 'ملزوقين ورا بعض.' }
+    ],
+    final: '1111 1000'
+  },
+  {
+    id: 'm3', type: 'modes', tag: 'Section 6 · CFB', level: 'متوسطة',
+    stem: '<p><b>CFB — encrypt two 4-bit blocks.</b></p>' +
+          '<div class="given">P₁ = 1010    P₂ = 0111\nK = 1100    IV = C₀ = 0011\nEₖ(X) = X XOR K\nOᵢ = Eₖ(Cᵢ₋₁)   then   Cᵢ = Pᵢ XOR Oᵢ</div>' +
+          '<p>هات الـ cipher text النهائي. خد بالك من الفرق عن CBC.</p>',
+    steps: [
+      { lab: 'Step 1 — Block 1: encrypt the IV (not the plain text)', val: 'O₁ = Eₖ(C₀) = 0011 XOR 1100 = 1111',
+        ar: 'دي أهم نقطة في الـ CFB: البلوك اللي بيتشفّر هو الـ IV نفسه، مش الـ plain text. الناتج اسمه keystream.' },
+      { lab: 'Step 2 — Block 1: XOR with the plain text', val: 'C₁ = P₁ XOR O₁ = 1010 XOR 1111 = 0101',
+        ar: 'الـ plain text بيتعمل عليه XOR مع الـ keystream، مبيتشفرش.' },
+      { lab: 'Step 3 — Block 2: encrypt C₁ to get the next keystream', val: 'O₂ = Eₖ(C₁) = 0101 XOR 1100 = 1001',
+        ar: 'الـ feedback هنا هو الـ cipher text، وده اللي بيتشفّر عشان يطلع keystream جديد.' },
+      { lab: 'Step 4 — Block 2: XOR with the plain text', val: 'C₂ = P₂ XOR O₂ = 0111 XOR 1001 = 1110' },
+      { lab: 'Step 5 — Final', val: 'C₁ || C₂', ar: '0101 1110.' }
+    ],
+    final: '0101 1110'
+  }
+);
+
+/* probs_geo.js */
+window.PROBLEMS.push(
+  {
+    id: 'g1', type: 'geo', tag: 'Section 3 · Geometric Cipher', level: 'متوسطة',
+    stem: '<p><b>Encrypt the plain text using the geometric (zig-zag) cipher.</b></p>' +
+          '<div class="given">Plain text: I CAME I SAW I CONQUERED\nKey: 6</div>' +
+          '<p>المفتاح = عدد الأعمدة. اكتب zig-zag واقرا الأعمدة.</p>',
+    steps: [
+      { lab: 'Step 1 — Remove the spaces and count', val: 'ICAMEISAWICONQUERED  →  19 letters\n6 columns → 3 full rows + 1 letter in row 4',
+        ar: '19 حرف على 6 أعمدة = 3 صفوف كاملة وحرف واحد زيادة. الصف الأخير مش بيتعمّر بـ padding.' },
+      { lab: 'Step 2 — Write row 1 left → right', val: 'I  C  A  M  E  I', ar: 'أول 6 حروف بالترتيب من الشمال لليمين.' },
+      { lab: 'Step 3 — Write row 2 right → left', val: 'O  C  I  W  A  S   (the letters SAWICO, placed from column 6 back to column 1)',
+        ar: 'الحروف الستة الجديدة (S A W I C O) بتتكتب من اليمين للشمال، فبتظهر في الجدول مقلوبة: O C I W A S.' },
+      { lab: 'Step 4 — Write row 3 left → right', val: 'N  Q  U  E  R  E', ar: 'الحروف NQUERE من الشمال لليمين.' },
+      { lab: 'Step 5 — Row 4 (one letter only)', val: 'col 6: D', ar: 'الصف الرابع اتجاهه من اليمين للشمال، فالحرف الوحيد بيقع في آخر عمود.' },
+      { lab: 'Step 6 — Read the columns, alternating direction', val: 'col1 ↓ I O N = ION\ncol2 ↑ C C Q = QCC\ncol3 ↓ A I U = AIU\ncol4 ↑ M W E = EWM\ncol5 ↓ E A R = EAR\ncol6 ↑ D E S I = DESI',
+        ar: 'عمود 1 من فوق لتحت، عمود 2 من تحت لفوق، وهكذا بالتبادل. لاحظ إن عمود 2 بيبدأ من C مش من Q.' },
+      { lab: 'Step 7 — Join the columns', val: 'ION + QCC + AIU + EWM + EAR + DESI', ar: '19 حرف، زي عدد حروف الأصل بالظبط.' }
+    ],
+    final: 'IONQCCAIUEWMEARDESI'
+  },
+  {
+    id: 'g2', type: 'geo', tag: 'Section 3 · Geometric Cipher', level: 'متوسطة',
+    stem: '<p><b>Encrypt the same plain text with a different key.</b></p>' +
+          '<div class="given">Plain text: I CAME I SAW I CONQUERED\nKey: 4</div>' +
+          '<p>نفس الطريقة، 4 أعمدة بس. قارن الناتج باللي طلع مع 6.</p>',
+    steps: [
+      { lab: 'Step 1 — Count', val: '19 letters over 4 columns → 4 full rows + 3 letters in row 5',
+        ar: '19 على 4 = 4 صفوف كاملة (16) + 3 حروف في الصف الخامس.' },
+      { lab: 'Step 2 — Row 1 →', val: 'I  C  A  M' },
+      { lab: 'Step 3 — Row 2 ←', val: 'A  S  I  E   (letters EISA written from col 4 back to col 1)',
+        ar: 'الحروف E I S A بتتكتب من اليمين للشمال.' },
+      { lab: 'Step 4 — Row 3 →', val: 'W  I  C  O', ar: 'الحروف WICO.' },
+      { lab: 'Step 5 — Row 4 ←', val: 'E  U  Q  N   (letters NQUE from right to left)' },
+      { lab: 'Step 6 — Row 5 → (3 letters)', val: 'R  E  D  —', ar: 'الصف الأخير ناقص خانة، وبنعديها.' },
+      { lab: 'Step 7 — Read the columns', val: 'col1 ↓ I A W E R = IAWER\ncol2 ↑ E U I S C = EUISC\ncol3 ↓ A I C Q D = AICQD\ncol4 ↑ N O E M = NOEM',
+        ar: 'عمود 1 و 3 من فوق لتحت، وعمود 2 و 4 من تحت لفوق.' }
+    ],
+    final: 'IAWEREUISCAICQDNOEM'
+  }
+);
+
+/* probs_perm.js */
+window.PROBLEMS.push(
+  {
+    id: 'p2', type: 'perm', tag: 'Section 6 · Simple cipher', level: 'متوسطة',
+    stem: '<p><b>A simple cipher system uses a 6-bit plain text and a 6-bit key.</b></p>' +
+          '<div class="given">Key is permuted according to (3,1,5,2,6,4) → round key.\nPlain text is permuted according to (5,1,6,4,3,2).\nXOR the round key with the permuted plain text.\nPermute the result according to (3,2,4,6,5,1).\nK = 110110    P = 101000</div>' +
+          '<p>Produce the cipher text.</p>',
+    steps: [
+      { lab: 'Step 1 — Permute the key (3,1,5,2,6,4)', val: 'K  = 1 1 0 1 1 0   (positions 1…6)\nk₁ = bit3 bit1 bit5 bit2 bit6 bit4\nk₁ = 0 1 1 1 0 1 = 011101',
+        ar: 'بنقرا من الـ K بالترتيب اللي في الأقواس، والناتج بيتكتب من الشمال لليمين.' },
+      { lab: 'Step 2 — Permute the plain text (5,1,6,4,3,2)', val: 'P  = 1 0 1 0 0 0\np₁ = bit5 bit1 bit6 bit4 bit3 bit2\np₁ = 0 1 0 0 1 0 = 010010',
+        ar: 'نفس الفكرة على الـ plain text، بـ permutation مختلف.' },
+      { lab: 'Step 3 — XOR', val: '011101 XOR 010010 = 001111', ar: 'مختلفين = 1، متشابهين = 0.' },
+      { lab: 'Step 4 — Permute the XOR result (3,2,4,6,5,1)', val: '001111 → bit3 bit2 bit4 bit6 bit5 bit1\n= 1 0 1 1 1 0 = 101110',
+        ar: 'آخر permute بيتم على ناتج الـ XOR.' }
+    ],
+    final: '101110'
+  },
+  {
+    id: 'p3', type: 'perm', tag: 'Section 6 · Simple cipher · 10-bit key', level: 'أصعب شوية',
+    stem: '<p><b>Simple cipher with a 10-bit key and an 8-bit plain text.</b></p>' +
+          '<div class="given">Key permuted according to (3 5 2 7 4 10 1 9 8 6).\nCircular LEFT shift each 5-bit half.\nPick 8 of 10 bits according to (6 3 7 4 8 5 10 9).\nPlain text permuted according to (2 6 3 1 4 8 5 7).\nXOR the 8-bit key with the permuted plain text.\nK = 1010000010    P = 11001101</div>' +
+          '<p>Produce the cipher text.</p>',
+    steps: [
+      { lab: 'Step 1 — Permute the 10-bit key', val: 'K = 1 0 1 0 0 0 0 0 1 0\npermuted = 1 0 0 0 0 0 1 1 0 0',
+        ar: 'خد البتات بترتيب (3 5 2 7 4 10 1 9 8 6) من الـ K.' },
+      { lab: 'Step 2 — Circular LEFT shift on each half', val: 'first five 10000 → 00001\nlast five  01100 → 11000\nK₂ = 0000111000',
+        ar: 'كل خمسة بت لوحدها: أول بت يروح آخر مكان، والباقي يزحزح شمال. مفيش خلط بين النصين.' },
+      { lab: 'Step 3 — Pick and permute 8 of the 10 bits (6 3 7 4 8 5 10 9)', val: 'from 0000111000 → 1 0 1 0 0 1 0 0 = 10100100',
+        ar: 'بنختار 8 مواضع بس من العشرة، والترتيب هو اللي بيحدد الشكل النهائي.' },
+      { lab: 'Step 4 — Permute the plain text (2 6 3 1 4 8 5 7)', val: 'P = 1 1 0 0 1 1 0 1\npermuted = 1 1 0 1 0 1 1 0 = 11010110',
+        ar: 'لو الشيت كتب (2 6 3 14 8 5 7) ده typo — الصح (2 6 3 1 4 8 5 7)، والدليل إن الناتج بيطلع زي إجابة الشيت.' },
+      { lab: 'Step 5 — XOR', val: '10100100 XOR 11010110 = 01110010', ar: 'ده الـ cipher text النهائي، 8 بت.' }
+    ],
+    final: '01110010'
+  },
+  {
+    id: 'p4', type: 'perm', tag: 'Section 6 · Simple cipher · two rounds', level: 'أصعب شوية',
+    stem: '<p><b>The same simple cipher, but TWO rounds.</b></p>' +
+          '<div class="given">Each round: permute the current key according to (3,1,5,2,6,4).\nXOR the new round key with the input to that round.\nPermute the XOR result according to (2,4,6,1,3,5) → round output.\nRound 2 takes round 1\'s output as input, and permutes the previous round key again.\nK = 101110    P = 110101</div>' +
+          '<p>Find the final cipher text after two rounds.</p>',
+    steps: [
+      { lab: 'Round 1 · Step 1 — Round key', val: 'k₁ = perm(101110, 3,1,5,2,6,4) = 1 1 1 0 0 1 = 111001',
+        ar: 'بناخد الـ K الأصلي ونعمل عليه الـ permutation.' },
+      { lab: 'Round 1 · Step 2 — XOR with the input', val: '111001 XOR 110101 = 001100', ar: 'في الراوند الأول الـ input هو الـ P.' },
+      { lab: 'Round 1 · Step 3 — Round output', val: 'perm(001100, 2,4,6,1,3,5) = 0 1 0 0 1 0 = 010010',
+        ar: 'ده ناتج الراوند الأول، وهو اللي هيدخل الراوند التاني.' },
+      { lab: 'Round 2 · Step 4 — Permute the previous round key again', val: 'k₂ = perm(k₁ = 111001, 3,1,5,2,6,4) = 1 1 0 1 1 0 = 110110',
+        ar: 'مهم: بنعمل permute على k₁ (مفتاح الراوند الأول) مش على الـ K الأصلي.' },
+      { lab: 'Round 2 · Step 5 — XOR with round 1 output', val: '110110 XOR 010010 = 100100' },
+      { lab: 'Round 2 · Step 6 — Final round output', val: 'perm(100100, 2,4,6,1,3,5) = 0 1 0 1 0 0 = 010100' }
+    ],
+    final: '010100'
+  },
+  {
+    id: 'p5', type: 'perm', tag: 'Section 6 · Simple cipher · XNOR / AND / OR', level: 'أصعب شوية',
+    stem: '<p><b>A simple cipher system combines the bits with XNOR, AND and OR.</b></p>' +
+          '<div class="given">Permute the key according to (3,1,5,2,6,4).\nPermute the plain text according to (5,1,6,4,3,2).\nCombine the two results separately using (a) XNOR, (b) AND, (c) OR.\nFor each operation, permute its result according to (3,2,4,6,5,1).\nK = 110101    P = 101110</div>' +
+          '<p>Find the THREE final cipher texts.</p>',
+    steps: [
+      { lab: 'Step 1 — Permute the key (3,1,5,2,6,4)', val: '110101 → 0 1 0 1 1 1 = 010111' },
+      { lab: 'Step 2 — Permute the plain text (5,1,6,4,3,2)', val: '101110 → 1 1 0 1 1 0 = 110110' },
+      { lab: 'Step 3 — (a) XNOR', val: '010111 XNOR 110110 = 0 1 1 1 1 0 = 011110\npermute (3,2,4,6,5,1) → 1 1 1 0 1 0 = 111010',
+        ar: 'XNOR عكس XOR: البتات المتشابهة = 1 والمختلفة = 0.' },
+      { lab: 'Step 4 — (b) AND', val: '010111 AND 110110 = 0 1 0 1 1 0 = 010110\npermute (3,2,4,6,5,1) → 0 1 1 0 1 0 = 011010',
+        ar: 'AND = 1 بس لو الاتنين 1.' },
+      { lab: 'Step 5 — (c) OR', val: '010111 OR 110110 = 1 1 0 1 1 1 = 110111\npermute (3,2,4,6,5,1) → 0 1 1 1 1 1 = 011111',
+        ar: 'OR = 1 لو واحد منهم على الأقل 1. تلات إجابات مختلفة لنفس المدخلات، حسب العملية.' }
+    ],
+    final: 'XNOR: 111010   AND: 011010   OR: 011111'
+  }
+);
+
 </script>
 <script>
 /* engine: one problem at a time, reveal after attempt, mark got/missed, second pass on missed */
