@@ -540,7 +540,7 @@ window.PROBLEMS.push(
 <script>
 /* engine: one problem at a time, reveal after attempt, mark got/missed, second pass on missed */
 (function(){
-  var SEQ = { otp:1, hill:2, modes:3, geo:4, hilldec:5, perm:6 };
+  var SEQ = { otp:1, hill:2, hilldec:3, modes:4, geo:5, perm:6 };
   var P = (window.PROBLEMS || []).map(function(p,i){ return {p:p,i:i}; })
     .sort(function(a,b){ var sa = SEQ[a.p.type]||9, sb = SEQ[b.p.type]||9; if(sa!==sb) return sa-sb;
       var oa = (a.p.ord||a.i), ob = (b.p.ord||b.i); return oa-ob; })
