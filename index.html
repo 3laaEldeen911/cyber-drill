@@ -185,7 +185,7 @@ window.PROBLEMS = [
     final: '1111 0101'
   },
   {
-    id: 'p1', type: 'perm', tag: 'Section 6 · Simple cipher', level: 'سهلة',
+    id: 'p1', ord: 1, type: 'perm', tag: 'Section 6 · Simple cipher', level: 'سهلة',
     stem: '<p><b>A simple cipher system uses a 6-bit plain text and a 6-bit key.</b></p>' +
           '<div class="given">A 6-bit key is permuted according to (3,2,4,1,2,5) to produce the round key.\nXOR the result key with the plain text.\nPermute the resulting bits according to (3,2,4,6,5,1).\nK = 100110    P = 111010</div>' +
           '<p>Produce the cipher text.</p>',
@@ -404,7 +404,7 @@ window.PROBLEMS.push(
 /* probs_perm.js */
 window.PROBLEMS.push(
   {
-    id: 'p2', type: 'perm', tag: 'Section 6 · Simple cipher', level: 'متوسطة',
+    id: 'p2', ord: 2, type: 'perm', tag: 'Section 6 · Simple cipher', level: 'متوسطة',
     stem: '<p><b>A simple cipher system uses a 6-bit plain text and a 6-bit key.</b></p>' +
           '<div class="given">Key is permuted according to (3,1,5,2,6,4) → round key.\nPlain text is permuted according to (5,1,6,4,3,2).\nXOR the round key with the permuted plain text.\nPermute the result according to (3,2,4,6,5,1).\nK = 110110    P = 101000</div>' +
           '<p>Produce the cipher text.</p>',
@@ -420,7 +420,7 @@ window.PROBLEMS.push(
     final: '101110'
   },
   {
-    id: 'p3', type: 'perm', tag: 'Section 6 · Simple cipher · 10-bit key', level: 'أصعب شوية',
+    id: 'p3', ord: 5, type: 'perm', tag: 'Section 6 · Simple cipher · 10-bit key', level: 'أصعب شوية',
     stem: '<p><b>Simple cipher with a 10-bit key and an 8-bit plain text.</b></p>' +
           '<div class="given">Key permuted according to (3 5 2 7 4 10 1 9 8 6).\nCircular LEFT shift each 5-bit half.\nPick 8 of 10 bits according to (6 3 7 4 8 5 10 9).\nPlain text permuted according to (2 6 3 1 4 8 5 7).\nXOR the 8-bit key with the permuted plain text.\nK = 1010000010    P = 11001101</div>' +
           '<p>Produce the cipher text.</p>',
@@ -438,7 +438,7 @@ window.PROBLEMS.push(
     final: '01110010'
   },
   {
-    id: 'p4', type: 'perm', tag: 'Section 6 · Simple cipher · two rounds', level: 'أصعب شوية',
+    id: 'p4', ord: 8, type: 'perm', tag: 'Section 6 · Simple cipher · two rounds', level: 'أصعب شوية',
     stem: '<p><b>The same simple cipher, but TWO rounds.</b></p>' +
           '<div class="given">Each round: permute the current key according to (3,1,5,2,6,4).\nXOR the new round key with the input to that round.\nPermute the XOR result according to (2,4,6,1,3,5) → round output.\nRound 2 takes round 1\'s output as input, and permutes the previous round key again.\nK = 101110    P = 110101</div>' +
           '<p>Find the final cipher text after two rounds.</p>',
@@ -456,7 +456,7 @@ window.PROBLEMS.push(
     final: '010100'
   },
   {
-    id: 'p5', type: 'perm', tag: 'Section 6 · Simple cipher · XNOR / AND / OR', level: 'أصعب شوية',
+    id: 'p5', ord: 9, type: 'perm', tag: 'Section 6 · Simple cipher · XNOR / AND / OR', level: 'أصعب شوية',
     stem: '<p><b>A simple cipher system combines the bits with XNOR, AND and OR.</b></p>' +
           '<div class="given">Permute the key according to (3,1,5,2,6,4).\nPermute the plain text according to (5,1,6,4,3,2).\nCombine the two results separately using (a) XNOR, (b) AND, (c) OR.\nFor each operation, permute its result according to (3,2,4,6,5,1).\nK = 110101    P = 101110</div>' +
           '<p>Find the THREE final cipher texts.</p>',
@@ -474,13 +474,76 @@ window.PROBLEMS.push(
   }
 );
 
+/* probs_perm2.js */
+window.PROBLEMS.push(
+  {
+    id: 'p6', ord: 3, type: 'perm', tag: 'Section 6 · Simple cipher · AND', level: 'متوسطة',
+    stem: '<p><b>A simple cipher system uses a 6-bit plain text and a 6-bit key.</b></p>' +
+          '<div class="given">A 6-bit key is permuted according to (2,4,1,6,3,5).\ndo AND to the resulting key with the plain text.\nPermute the resulting bits according to (6,3,1,5,2,4).\nK = 101101    P = 110010</div>' +
+          '<p>Produce the cipher text.</p>',
+    steps: [
+      { lab: 'Step 1 — Permute the key (2,4,1,6,3,5)', val: 'K  = 1 0 1 1 0 1\nk₁ = bit2 bit4 bit1 bit6 bit3 bit5\nk₁ = 0 1 1 1 1 0 = 011110' },
+      { lab: 'Step 2 — AND with the plain text (not XOR)', val: '011110 AND 110010 = 010010',
+        ar: 'خد بالك: الشيت بيقول AND مش XOR. الناتج 1 بس لو البتين الاتنين 1.' },
+      { lab: 'Step 3 — Permute the result (6,3,1,5,2,4)', val: '010010 → bit6 bit3 bit1 bit5 bit2 bit4\n= 0 0 0 1 1 0 = 000110',
+        ar: 'آخر permute على ناتج الـ AND.' }
+    ],
+    final: '000110'
+  },
+  {
+    id: 'p7', ord: 4, type: 'perm', tag: 'Section 6 · Simple cipher · XOR', level: 'متوسطة',
+    stem: '<p><b>A simple cipher system uses a 6-bit plain text and a 6-bit key.</b></p>' +
+          '<div class="given">A 6-bit key is permuted according to (4,1,6,2,5,3).\nA 6-bit plain text is permuted according to (3,6,1,5,2,4).\nXOR the resulting key with the permuted plain text.\nPermute the XOR result according to (2,5,3,1,6,4).\nK = 110101    P = 101110</div>' +
+          '<p>Produce the cipher text.</p>',
+    steps: [
+      { lab: 'Step 1 — Permute the key (4,1,6,2,5,3)', val: 'K  = 1 1 0 1 0 1\nk₁ = 1 1 1 1 0 0 = 111100' },
+      { lab: 'Step 2 — Permute the plain text (3,6,1,5,2,4)', val: 'P  = 1 0 1 1 1 0\np₁ = 1 0 1 1 0 1 = 101101' },
+      { lab: 'Step 3 — XOR', val: '111100 XOR 101101 = 010001' },
+      { lab: 'Step 4 — Permute the XOR result (2,5,3,1,6,4)', val: '010001 → 1 0 0 0 1 0 = 100010' }
+    ],
+    final: '100010'
+  },
+  {
+    id: 'p8', ord: 6, type: 'perm', tag: 'Section 6 · Simple cipher · 10-bit key', level: 'أصعب شوية',
+    stem: '<p><b>Simple cipher with a 10-bit key and an 8-bit plain text.</b></p>' +
+          '<div class="given">Permute the 10-bit key according to (3,5,2,7,4,10,1,9,8,6).\nPerform a 1-bit circular LEFT shift on the first five and the last five bits.\nPick and permute 8 of the 10 key bits according to (6,3,7,4,8,5,10,9).\nPermute the 8-bit plain text according to (2,6,3,1,4,8,5,7).\nXOR the 8-bit key with the permuted plain text.\nK = 1100101010    P = 10110110</div>' +
+          '<p>Produce the cipher text.</p>',
+    steps: [
+      { lab: 'Step 1 — Permute the 10-bit key', val: 'K = 1 1 0 0 1 0 1 0 1 0\npermuted = 0 1 1 1 0 0 1 1 0 0 = 0111001100' },
+      { lab: 'Step 2 — Circular LEFT shift on each half', val: 'first five 01110 → 11100\nlast five  01100 → 11000\nK₂ = 1110011000',
+        ar: 'نفس خطوة Example 3: كل خمسة بت لوحدها.' },
+      { lab: 'Step 3 — Pick 8 of the 10 bits (6,3,7,4,8,5,10,9)', val: 'from 1110011000 → 1 1 0 0 0 1 0 0 = 11100000',
+        ar: 'المواضع 6 و3 و7 و4 و8 و5 و10 و9 بالترتيب ده.' },
+      { lab: 'Step 4 — Permute the plain text (2,6,3,1,4,8,5,7)', val: 'P = 1 0 1 1 0 1 1 0\npermuted = 0 1 1 1 1 0 0 1 = 01111001' },
+      { lab: 'Step 5 — XOR', val: '11100000 XOR 01111001 = 10011001' }
+    ],
+    final: '10011001'
+  },
+  {
+    id: 'p9', ord: 7, type: 'perm', tag: 'Section 6 · Simple cipher · RIGHT shift', level: 'أصعب شوية',
+    stem: '<p><b>The same scheme, but with a circular RIGHT shift.</b></p>' +
+          '<div class="given">Permute the 10-bit key according to (3,5,2,7,4,10,1,9,8,6).\nPerform a 1-bit circular RIGHT shift on the first five and the last five bits.\nPick and permute 8 of the 10 key bits according to (6,3,7,4,8,5,10,9).\nPermute the plain text according to (2,6,3,1,4,8,5,7).\nXOR the 8-bit round key with the permuted plain text.\nK = 1010011100    P = 11010011</div>' +
+          '<p>Produce the cipher text. راقب الفرق عن الـ LEFT shift.</p>',
+    steps: [
+      { lab: 'Step 1 — Permute the 10-bit key', val: 'K = 1 0 1 0 0 1 1 1 0 0\npermuted = 1 0 0 1 0 0 1 0 1 1 = 1001001011' },
+      { lab: 'Step 2 — Circular RIGHT shift on each half', val: 'first five 10010 → 01001\nlast five  01011 → 10101\nK₂ = 0100110101',
+        ar: 'RIGHT معناها آخر بت في النص هو اللي بيروح أول مكان، والباقي يزحزح يمين — عكس الـ LEFT بالظبط.' },
+      { lab: 'Step 3 — Pick 8 of the 10 bits (6,3,7,4,8,5,10,9)', val: 'from 0100110101 → 1 0 0 0 1 1 1 0 = 10001110' },
+      { lab: 'Step 4 — Permute the plain text (2,6,3,1,4,8,5,7)', val: 'P = 1 1 0 1 0 0 1 1\npermuted = 1 0 0 1 1 1 0 1 = 10011101' },
+      { lab: 'Step 5 — XOR', val: '10001110 XOR 10011101 = 00010011' }
+    ],
+    final: '00010011'
+  }
+);
+
 </script>
 <script>
 /* engine: one problem at a time, reveal after attempt, mark got/missed, second pass on missed */
 (function(){
   var SEQ = { otp:1, hill:2, modes:3, geo:4, hilldec:5, perm:6 };
   var P = (window.PROBLEMS || []).map(function(p,i){ return {p:p,i:i}; })
-    .sort(function(a,b){ var sa = SEQ[a.p.type]||9, sb = SEQ[b.p.type]||9; return sa!==sb ? sa-sb : a.i-b.i; })
+    .sort(function(a,b){ var sa = SEQ[a.p.type]||9, sb = SEQ[b.p.type]||9; if(sa!==sb) return sa-sb;
+      var oa = (a.p.ord||a.i), ob = (b.p.ord||b.i); return oa-ob; })
     .map(function(x){ return x.p; });
   var M = window.METHODS || {};
   var byId = {}; P.forEach(function(p){ byId[p.id] = p; });
